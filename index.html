@@ -29,7 +29,7 @@ const t=d.wall,bt=d.thin,xA=t,xB=xA+d.bathW+t,xC=xB+d.leftW+t,xR=xC+d.centralW+t
 const room=(id,name,x,y,w,l,col,view,desc)=>({id,name,x,y,w,l,col,view,desc});
 const rooms=[
  room("left","Camera 1 · intrare / radio",xB,t,d.leftW,d.mainD,"#dbb794",[1.45,3.55,180,-5],"Birou radioamator sub fereastra nordică: stații Yaesu, monitor, microfon, mini PC și rafturi tehnice. Intrarea rămâne liberă; racordul la coș nu este ocupat de mobilier."),
- room("central","Camera centrală · living",xC,t,d.centralW,d.mainD,"#d4c7a6",[2.98,3.34,242,-12],"Canapea compactă, măsuță, TV, dulap media, iluminat ambiental și covor în tonuri naturale. Sobă de teracotă păstrată în colțul de sud-vest."),
+ room("central","Camera centrală · living",xC,t,d.centralW,d.mainD,"#d4c7a6",[2.98,3.34,242,-12],"Living rustic cu bibliotecă înaltă din lemn masiv, corpuri de depozitare închise, comodă TV, măsuță robustă și covor cu motive tradiționale. Soba de teracotă rămâne la locul ei, cu spațiul din jur liber."),
  room("bed","Dormitor 4",xC,P,d.bedW,d.wingD,"#bac8ac",[2.82,1.43,284,-10],"Pat dublu, noptiere, dulap înalt și textile liniștite. Intrările și soba existentă sunt păstrate, iar mobilierul este doar o propunere."),
  room("hall","Hol",xC+d.bedW+t,P,d.hallW,d.wingD,"#ddc5a5",[.72,.35,5,-5],"Spațiu de trecere cu pantofar puțin adânc, oglindă, cuier și iluminat. Tablou electric și punct Wi-Fi reprezentate orientativ; acces către dormitoare."),
  room("right","Dormitor 2",xR,t,d.rightW,d.mainD,"#b8c5cc",[.55,3.38,150,-4],"Pat matrimonial, două noptiere cu veioze, dulap generos și colț de lectură lângă fereastră. Culori calde și podea din lemn."),
@@ -173,22 +173,36 @@ function stove(r,x,y,w=.55,l=.55){const c="#9a5c43";B(r,x,y,w,l,.02,1.65,c,2);B(
  B(r,2.86,3.60,.035,.23,1.60,.24,"#a59d91");B(r,2.853,3.645,.015,.14,1.65,.14,"#706f69");
  plant(r,2.62,3.35,.02,.72);
 }
-// Living: oak, muted sage upholstery, low console and existing stove.
+// Living: rustic oak furniture, bookcase, traditional rug and existing stove.
 {
- const r=R("central");rug(r,.75,.70,2.10,2.15,"#d1c4aa","#9c9b82");
+ const r=R("central");rug(r,.75,.70,2.10,2.15,"#d5bb93","#805844");
+ for(let k=0;k<8;k++){let yy=.87+k*.24;for(let i=0;i<6;i++){let xx=.97+i*.27;B(r,xx,yy,.13,.024,.035,.003,"#805844",3);B(r,xx+.055,yy-.045,.024,.114,.035,.003,"#b3976c",3)}}
  // Sofa faces west, with an oak media wall opposite.
  let x=2.90,y=.32,w=.86,l=2.20;
- B(r,x,y,w,l,.09,.18,walnut,1);B(r,x,y,w,l,.27,.16,"#77896e",3);B(r,x+w-.20,y,.20,l,.41,.42,"#73876c",3);
- for(let q of [y,y+l-.18])B(r,x,q,w,.18,.40,.25,"#829278",3);
- for(let i=0;i<3;i++){B(r,x+.055,y+.19+i*.61,w-.28,.59,.43,.11,"#99a58b",3);B(r,x+w-.24,y+.19+i*.61,.18,.59,.55,.26,"#8b9b80",3)}
+ B(r,x,y,w,l,.09,.18,walnut,1);B(r,x,y,w,l,.27,.16,"#8b7b62",3);B(r,x+w-.20,y,.20,l,.41,.42,"#8c7e68",3);
+ for(let q of [y,y+l-.18])B(r,x,q,w,.18,.40,.25,"#a29781",3);
+ for(let i=0;i<3;i++){B(r,x+.055,y+.19+i*.61,w-.28,.59,.43,.11,"#b1a28b",3);B(r,x+w-.24,y+.19+i*.61,.18,.59,.55,.26,"#a89981",3)}
  S(r,x+.46,y+.35,.64,.13,.16,.13,"#d2c5b0",3);S(r,x+.44,y+l-.40,.66,.13,.18,.14,"#b78d68",3);F(r,x,y,w,l,"Canapea");
- table(r,1.19,1.18,1.16,.60,.43,oak);F(r,1.19,1.18,1.16,.60,"Măsuță");B(r,1.33,1.30,.26,.18,.431,.027,"#857b69");B(r,1.38,1.32,.22,.16,.458,.018,"#d8cdb4");C(r,2.14,1.45,.43,.07,.06,.05,"#d6dbcd"); 
- cabinet(r,.05,.22,.40,1.30,.57,"#9f835f","east",3);F(r,.05,.22,.40,1.30,"Dulap media");
+ table(r,1.19,1.18,1.16,.60,.43,"#916139");F(r,1.19,1.18,1.16,.60,"Măsuță");B(r,1.33,1.30,.26,.18,.431,.027,"#857b69");B(r,1.38,1.32,.22,.16,.458,.018,"#d8cdb4");C(r,2.14,1.45,.43,.07,.06,.05,"#d6dbcd"); 
+ cabinet(r,.05,.22,.40,1.30,.57,"#8b603b","east",3);F(r,.05,.22,.40,1.30,"Dulap media");
  B(r,.065,.30,.075,1.14,.86,.66,"#202725");B(r,.141,.345,.013,1.05,.90,.58,"#263e3c",4);B(r,.157,.37,.005,1.00,.935,.029,"#405b54",4);B(r,.12,.58,.20,.52,.57,.065,"#252b28");
  B(r,.12,1.30,.19,.12,.60,.16,"#313b37");B(r,.12,.26,.19,.12,.60,.16,"#313b37");
  lamp(r,3.48,2.82,.02,1.32);plant(r,.21,.16,.60,.65);
  frame(r,2.46,.035,1.35,.65,.49,"north","#b9bea0");frame(r,3.19,.035,1.38,.45,.42,"north","#c8aa82");
  stove(r,.12,3.35); // Exact V2.1 symbolic size and position.
+ // Rustic bookcase: southern wall to the east of the bedroom door.
+ // Clear door span ends at local x=2.77 m; the case starts at 2.88 m.
+ const bx=2.88,by=3.64,bw=.91,bd=.34,bh=2.14,wood="#79502e",trim="#684228";
+ cabinet(r,bx,by,bw,bd,.67,wood,"north",2,.06);
+ B(r,bx,by+bd-.035,bw,.035,.70,bh-.70,trim,1);
+ B(r,bx,by,.045,bd,.70,bh-.70,wood,1);
+ B(r,bx+bw-.045,by,.045,bd,.70,bh-.70,wood,1);
+ for(let z of [.70,1.03,1.36,1.69,2.03]){
+  B(r,bx,by,bw,bd,z,.045,wood,1);
+  if(z<1.90)books(r,bx+.065,by+.07,bw-.13,.19,z+.045,9);
+ }
+ B(r,bx-.012,by-.009,bw+.024,bd+.012,2.08,.06,trim,1);
+ F(r,bx,by,bw,bd,"Bibliotecă rustică");
  // Decorative wall-mounted access point, away from the stove.
  C(r,2.92,.17,.76,.18,.062,.060,"#f2f1e8");C(r,2.92,.17,.935,.008,.047,.047,"#9eb7a7",5);
 }
