@@ -488,7 +488,7 @@ function setupPano(){
 }
 function preloadPano(id){
  if(panoCache.has(id))return panoCache.get(id);
- const req=new Promise((resolve,reject)=>{let im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error("Panorama "+id+" nu a putut fi deschisă."));im.src="./panorama-"+id+".jpg"});
+ const req=new Promise((resolve,reject)=>{let im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error("Panorama "+id+" nu a putut fi deschisă."));im.src="./panorama-"+id+".jpg"+(id==="central"?"?v=rustic-20261225":"")});
  panoCache.set(id,req);req.catch(()=>panoCache.delete(id));return req;
 }
 function loadPano(id){
