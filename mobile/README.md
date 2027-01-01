@@ -1,8 +1,8 @@
-# Casa Săcele V8 — Android / DeX
+# Casa Săcele V9 — Android / DeX
 Aplicație Android offline (WebView verificat pentru model, dashboard și navigare Android nativă, min API 24), adaptabilă pentru telefon și ferestre DeX. Repository-ul public nu conține planul proprietății, fotografii, coordonate, entități HA sau inventar personal. Modelul privat autorizat se distribuie separat și este verificat prin SHA-256. Site-ul existent nu este modificat.
 
 ## Instalare și migrare
-- Instalează APK beta din CI (applicationId separat de V4/V5/V6/V7). Importă originalul `Casa-Sacele-V8-privat.html`; nu modifica fișierul HTML. Exportă configurația JSON din V7 și import-o în V8 din Proiecte pentru migrare. Modelele V4/V5/V6/V7 sunt acceptate ca legacy, noile module necesită V8.
+- Instalează APK beta din CI (applicationId separat de V4/V5/V6/V7/V8). Importă originalul `Casa-Sacele-V9-privat.html`; nu modifica fișierul HTML. Exportă configurația JSON din V8 și import-o în V9 din Proiecte pentru migrare. Modelele V4/V5/V6/V7/V8 sunt acceptate ca legacy, Casa Live necesită V9.
 - HA: URL HTTPS și token de sesiune în Setări; asociere de entități, citiri la cerere și control explicit numai light/switch cu confirmare nativă. Verifică dispozitivul fizic. Fără comenzi în fundal. Nu salvăm tokenul.
 
 ## V6
@@ -22,5 +22,11 @@ Aplicație Android offline (WebView verificat pentru model, dashboard și naviga
 - Poziție solară conform formulelor NOAA Global Solar Position Calculations (https://gml.noaa.gov/grad/solcalc/solareqns.PDF), latitudine/longitudine și fus explicit. Proiecții geometrice pe podea prin ferestre exterioare, considerând grosimea zidului; nu includ obstacole, reflexii, transmisie, suprapuneri sau validarea orientării.
 - Comparație de finisaje înainte/după fără duplicarea geometriei, calcul suprafețe pereți nete, tavan, pardoseală, plintă, costuri unitare manuale și export CSV. Nu reprezintă deviz validat sau recomandare pentru chirpici.
 
+## V9 — Casa Live
+- Monitorizare activă numai la cererea utilizatorului, în prim-plan, prin GET /api/states HTTPS la 15/30/60 s după finalizarea cererii precedente, fără suprapunerea cererilor. Nu este WebSocket sau monitorizare în fundal. Sesiunea rămâne în memoria aplicației, nu în JSON. Modelul primește numai starea, unitatea, denumirea și momentul actualizării.
+- Asociere manuală a entităților HA cu încăperi sau inventar, marcaje în plan/perspectivă (fără ocluzie), alertă vizuală la praguri sau valoarea brută on. Nu înlocuiește un sistem de alarmare. Rețea/radio bazate exclusiv pe entități deja disponibile în HA; fără scanare sau transmisie.
+- Ultima citire este separată de ultima schimbare a entității; valorile istorice/devansate nu sunt prezentate drept live. Jurnal local limitat la maximum 2000 de mostre, export CSV, salvare explicită sau autosalvare opțională a întregului proiect. Camera folosește fluxul MJPEG/fotograma HA disponibilă, fără upload.
+- REST API: https://developers.home-assistant.io/docs/api/rest/. V9 live este read-only; comenzile explicite disponibile în modulele vechi rămân separate.
+
 ## Build
-Java 17, Android SDK 35, Gradle 8.9 / AGP 8.7.3. `gradle -p mobile :app:assembleDebug`. CI produce APK de test semnat debug. Cheia debug a runnerului poate diferi între builduri; pentru actualizări stabile este necesară o cheie de release păstrată privat. Extensiile v4/v5/v6/v7/v8 sunt cod generic fără date personale și necesită modelul privat verificat.
+Java 17, Android SDK 35, Gradle 8.9 / AGP 8.7.3. `gradle -p mobile :app:assembleDebug`. CI produce APK de test semnat debug. Cheia debug a runnerului poate diferi între builduri; pentru actualizări stabile este necesară o cheie de release păstrată privat. Extensiile v4/v5/v6/v7/v8/v9 sunt cod generic fără date personale și necesită modelul privat verificat.
