@@ -43,3 +43,12 @@ The Android beta accepts V4–V10 model hashes. V10 is installed separately from
 - Local GeoJSON antenna and proposed RadioLinkSpec JSON export; receiving importer not verified.
 - Existing V9 Home Assistant read-only polling retained.
 - Geometry, overlap and placement warnings are schematic and not construction/permit verification. No passwords, exact coordinates or real equipment positions in public source.
+
+## V11 — Operations and portable backup
+- Work ledger: quantity, unit price, labor, payments, status, due date, CSV.
+- One-day hourly energy balance (assumed direct irradiance and V10 geometry, explicit AC charge/discharge efficiency and limits, reserve SOC). No weather forecast, electrical sizing or battery chemistry model.
+- Local read-only outdoor HA sensors, 30 s polling while open, stale indicators; no background safety alarms.
+- Manually calibrated photograph wireframe projection of V10 proposed objects; not live ARCore, depth sensing, or measured alignment.
+- Launch Radio & IoT Control Center by verified package names; existing RF file exports remain manual, no receiving importer verified.
+- Portable unencrypted private JSON backup (up to 4 MB) of editable model, embedded photos, saved data and independently stored variants. Keep original private HTML separately. No HA secrets, external attachments or volatile live streams. Restore validates and rolls back on write failure; separate beta APK.
+- Startup restore deferred until module validation dependencies initialized. Prior model versions remain supported.
