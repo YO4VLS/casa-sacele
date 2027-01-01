@@ -27,7 +27,7 @@ function ingest9(payload,at=Date.now()){
  let v=v9(),lastBy=new Map(v.samples.map(s=>[s.id+'|'+s.entity,s]));
  for(let b of v.bindings){const s=map.get(b.entity)||{value:'unavailable',unit:'',updated:''},last=lastBy.get(b.id+'|'+b.entity);
  if(!last||last.value!==s.value||last.unit!==s.unit||at-last.at>=60000)v.samples.push({id:b.id,entity:b.entity,value:s.value,unit:s.unit,updated:s.updated,at});}
- v.samples=v.samples.slice(-2000);while(v.samples.length&&JSON.stringify(v).length>420000)v.samples.splice(0,Math.min(50,v.samples.length));if(v.autoSave){try{localStorage.setItem('sacele-v10-model',JSON.stringify(model))}catch(e){liveMsg9='Citire primită; salvarea automată a eșuat.'}}
+ v.samples=v.samples.slice(-2000);while(v.samples.length&&JSON.stringify(v).length>420000)v.samples.splice(0,Math.min(50,v.samples.length));if(v.autoSave){try{localStorage.setItem('sacele-v11-model',JSON.stringify(model))}catch(e){liveMsg9='Citire primită; salvarea automată a eșuat.'}}
 }
 function missing9(s){return !s||!s.fresh||['unknown','unavailable'].includes(s.value)}
 function status9(t){liveMsg9=t;let e=$('live9Status');if(e)e.textContent=t}
