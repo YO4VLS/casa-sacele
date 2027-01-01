@@ -30,3 +30,16 @@ Aplicație Android offline (WebView verificat pentru model, dashboard și naviga
 
 ## Build
 Java 17, Android SDK 35, Gradle 8.9 / AGP 8.7.3. `gradle -p mobile :app:assembleDebug`. CI produce APK de test semnat debug. Cheia debug a runnerului poate diferi între builduri; pentru actualizări stabile este necesară o cheie de release păstrată privat. Extensiile v4/v5/v6/v7/v8/v9 sunt cod generic fără date personale și necesită modelul privat verificat.
+
+## V10 — Property workspace
+
+The private V10 model is imported locally, not committed to this public repository.
+The Android beta accepts V4–V10 model hashes. V10 is installed separately from V9; export the previous JSON configuration, import the V10 model and then import the JSON configuration to migrate compatible data.
+
+- Local 2D and schematic 3D site editor, existing/proposed objects, dimensions, orientation, location and independent scenario copies.
+- PV nominal capacity and geometric direct-sun shading samples; not a calibrated energy yield model.
+- Local radio line of sight, ideal free-space loss and midpoint Fresnel clearance; no terrain, diffraction, Longley–Rice or measured coverage.
+- Electrical, network and coax routes, length reserve and editable unit cost/loss.
+- Local GeoJSON antenna and proposed RadioLinkSpec JSON export; receiving importer not verified.
+- Existing V9 Home Assistant read-only polling retained.
+- Geometry, overlap and placement warnings are schematic and not construction/permit verification. No passwords, exact coordinates or real equipment positions in public source.
