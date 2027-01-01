@@ -1,8 +1,8 @@
-# Casa Săcele V7 — Android / DeX
+# Casa Săcele V8 — Android / DeX
 Aplicație Android offline (WebView verificat pentru model, dashboard și navigare Android nativă, min API 24), adaptabilă pentru telefon și ferestre DeX. Repository-ul public nu conține planul proprietății, fotografii, coordonate, entități HA sau inventar personal. Modelul privat autorizat se distribuie separat și este verificat prin SHA-256. Site-ul existent nu este modificat.
 
 ## Instalare și migrare
-- Instalează APK beta din CI (applicationId separat de V4/V5/V6). Importă originalul `Casa-Sacele-V7-privat.html`; nu modifica fișierul HTML. Exportă configurația JSON din V6 și import-o în V7 din Proiecte pentru migrare. Modelele V4/V5/V6 sunt acceptate ca legacy, dar Studio necesită V7.
+- Instalează APK beta din CI (applicationId separat de V4/V5/V6/V7). Importă originalul `Casa-Sacele-V8-privat.html`; nu modifica fișierul HTML. Exportă configurația JSON din V7 și import-o în V8 din Proiecte pentru migrare. Modelele V4/V5/V6/V7 sunt acceptate ca legacy, noile module necesită V8.
 - HA: URL HTTPS și token de sesiune în Setări; asociere de entități, citiri la cerere și control explicit numai light/switch cu confirmare nativă. Verifică dispozitivul fizic. Fără comenzi în fundal. Nu salvăm tokenul.
 
 ## V6
@@ -16,5 +16,11 @@ Aplicație Android offline (WebView verificat pentru model, dashboard și naviga
 - Mobilier parametric, materiale și pardoseli procedurale, culori de iluminare, dimensiuni și rotații la 90°. Mobilierul poate fi deplasat în camera sa; sobele rămân fixe în studio.
 - Studio folosește Canvas 2D cu proiecție perspectivă și sortare pe adâncime (nu PBR, fără coliziuni între mobile sau lumină fizică). Materialele sunt ilustrative; geometria existentă rămâne aproximativă. Modul vechi 3D și modulele V6 rămân disponibile.
 
+## V8 — releveu, tur și renovare
+- Fotografiere ghidată prin modulul V6, asociere manuală de fotografie comprimata cu un perete, cote introduse manual și starea verificării. Reper desenat pe planul peretelui, nu texturare calibrată sau scanare 3D metrică.
+- Tur la persoana întâi, poziție virtuală și deplasare cu verificare simplificată a pereților/golurilor; fără coliziuni mobilier, senzori de poziție sau AR.
+- Poziție solară conform formulelor NOAA Global Solar Position Calculations (https://gml.noaa.gov/grad/solcalc/solareqns.PDF), latitudine/longitudine și fus explicit. Proiecții geometrice pe podea prin ferestre exterioare, considerând grosimea zidului; nu includ obstacole, reflexii, transmisie, suprapuneri sau validarea orientării.
+- Comparație de finisaje înainte/după fără duplicarea geometriei, calcul suprafețe pereți nete, tavan, pardoseală, plintă, costuri unitare manuale și export CSV. Nu reprezintă deviz validat sau recomandare pentru chirpici.
+
 ## Build
-Java 17, Android SDK 35, Gradle 8.9 / AGP 8.7.3. `gradle -p mobile :app:assembleDebug`. CI produce APK de test semnat debug. Cheia debug a runnerului poate diferi între builduri; pentru actualizări stabile este necesară o cheie de release păstrată privat. Extensiile v4/v5/v6/v7 sunt cod generic fără date personale și necesită modelul privat verificat.
+Java 17, Android SDK 35, Gradle 8.9 / AGP 8.7.3. `gradle -p mobile :app:assembleDebug`. CI produce APK de test semnat debug. Cheia debug a runnerului poate diferi între builduri; pentru actualizări stabile este necesară o cheie de release păstrată privat. Extensiile v4/v5/v6/v7/v8 sunt cod generic fără date personale și necesită modelul privat verificat.
