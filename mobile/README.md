@@ -1,17 +1,17 @@
-# Casa Săcele V5 — Android / DeX
-
+# Casa Săcele V6 — Android / DeX
 Aplicație Android offline (WebView verificat pentru model, dashboard și navigare Android nativă, min API 24), adaptabilă pentru telefon și ferestre DeX. Repository-ul public nu conține planul proprietății, fotografii, coordonate, entități HA sau inventar personal. Modelul privat autorizat se distribuie separat și este verificat prin SHA-256. Site-ul existent nu este modificat.
 
 ## Instalare și migrare
-1. Descarcă APK-ul beta din workflow-ul Android și instalează-l pe telefon. V5 folosește un applicationId separat, pentru a putea coexista cu V4 semnat debug.
-2. Importă separat `Casa-Sacele-V5-privat.html` original. Aplicația verifică digestul înainte de executare; fișierul rămâne în spațiul privat al aplicației. Nu modifica HTML-ul.
-3. Pentru migrare, exportă configurația JSON din V4 și import-o în V5 din Proiecte. Geometria și inventarul nu sunt publicate. V4 este acceptat ca model legacy, dar e necesar V5 pentru navigarea completă.
-4. Opțional: HA — configurează sesiunea HTTPS în Setări, citește entitățile, asociază senzori în module. Tokenul este folosit doar în sesiune, nu este salvat în proiect. Control explicit numai light/switch, cu două confirmări native; alte domenii blocate. Verifică fizic dispozitivul înainte de confirmare. Nu există automatizări sau comenzi în fundal. Citirile și comenzile nu au fost testate cu o instanță reală.
+- Instalează APK beta din CI (applicationId separat de V4/V5). Importă originalul `Casa-Sacele-V6-privat.html`; nu modifica fișierul HTML. Exportă configurația JSON din V5 și import-o în V6 din Proiecte pentru migrare. Modelele V4/V5 sunt acceptate ca legacy, dar noile module necesită V6.
+- HA: URL HTTPS și token de sesiune în Setări; asociere de entități, citiri la cerere și control explicit numai light/switch cu confirmare nativă. Verifică dispozitivul fizic. Fără comenzi în fundal. Nu salvăm tokenul.
 
-## Module
-Dashboard Android, model V4, inventar, inspecție/mentenanță și referințe foto, devize/CSV, entități HA, meteo/energie/temperaturi din senzori, istoric local al ultimelor 500 de citiri, scenarii. Simulările RF/termice, conurile camerelor și turul geometric moștenite nu sunt măsurători efective; fluxurile video, scanarea camerei și modelul termic dinamic sunt pentru dezvoltare ulterioară.
+## V6
+- Fotografii comprimate locale (max 8/proiect, 640px și circa 78KB JPEG fiecare). Camera nativă folosește miniatura trimisă de aplicația camerei; pentru calitate mai mare, alege din galerie; imaginile comprimate sunt incluse în JSON, fără upload.
+- Măsurare foto planară cu patru puncte și referință de dimensiune cunoscută; estimare, nu LiDAR, nu scanare automată 3D, nu modificare automată a releveului.
+- Flux camera_proxy_stream MJPEG și camera_proxy snapshot via HA HTTPS, fără redirect. Cadrele sunt afișate la maximum 2/s; se opresc la părăsirea modulului sau activității. Depinde de suportul integrației HA. Fără RTSP/HLS/WebRTC direct, nu s-a testat cu Tapo/Frigate real.
+- Model termic RC per cameră, ipoteze UA, capacitate și putere utilă, exterior constant, posibilitate de inițializare din senzor HA. Nu este model termic validat; fără cuplare între camere, fără estimarea automată a puterii sobei.
+- Export GeoJSON local de antene și parametri RF, coordonate manuale ale originii WGS84. Radio Propagation Lab contract v1 propune GeoJSON, importul în versiunea curentă neconfirmat. Nu transmite sau calculează propagare.
+- Motor 3D V5 păstrat; upgrading grafic și scanare automată necesită o etapă separată.
 
 ## Build
-Java 17, Android SDK 35, Gradle 8.9 / AGP 8.7.3. `gradle -p mobile :app:assembleDebug`. CI produce APK de test semnat debug. Cheia debug a runnerului poate diferi între builduri; pentru actualizări stabile este necesară o cheie de release păstrată privat.
-
-`v4-extension.js` și `v5-extension.js`: extensiile generice ale modelului privat. Necesită nucleul HTML verificat; nu includ datele personale. Nu reprezintă un motor de proiectare structurală sau electrică.
+Java 17, Android SDK 35, Gradle 8.9 / AGP 8.7.3. `gradle -p mobile :app:assembleDebug`. CI produce APK de test semnat debug. Cheia debug a runnerului poate diferi între builduri; pentru actualizări stabile este necesară o cheie de release păstrată privat. Extensiile v4/v5/v6 sunt cod generic fără date personale și necesită modelul privat verificat.

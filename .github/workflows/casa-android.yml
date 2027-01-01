@@ -1,7 +1,7 @@
 name: Casa Sacele Android
 on:
   push:
-    branches: ["app/v5-native", "main"]
+    branches: ["app/v6-field", "main"]
     paths: ["mobile/**", ".github/workflows/casa-android.yml"]
   workflow_dispatch:
 permissions:
@@ -31,9 +31,9 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: gradle --no-daemon -p mobile :app:assembleDebug
-      - run: cp mobile/app/build/outputs/apk/debug/app-debug.apk Casa-Sacele-0.5.0-beta.apk
+      - run: cp mobile/app/build/outputs/apk/debug/app-debug.apk Casa-Sacele-0.6.0-beta.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Casa-Sacele-0.5.0-beta
-          path: Casa-Sacele-0.5.0-beta.apk
+          name: Casa-Sacele-0.6.0-beta
+          path: Casa-Sacele-0.6.0-beta.apk
           if-no-files-found: error
